@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroGrow // Zero-G Aeroponics & CV Dashboard</title>
+  <!-- Google Fonts for High-Tech Sci-Fi Aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Space HUD Scanline Effect -->
+  <div class="hud-scanline"></div>
+  <div class="hud-vignette"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <span class="brand-glyph">▲</span>
+        <div class="brand-text">
+          <h1>AEROGROW</h1>
+          <span class="brand-sub">ANTI-GRAVITY ECO-SYSTEMS</span>
+        </div>
+      </div>
+      
+      <div class="system-status-bar">
+        <div class="status-indicator online" id="sys-status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-label" id="sys-status-text">SYSTEM ACTIVE</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">LOC:</span>
+          <span class="meta-value">ZEPHYR-7 ORBITAL RING</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">GRAVITY:</span>
+          <span class="meta-value highlight-blue" id="gravity-value">0.00g</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">MIST RESERVE:</span>
+          <span class="meta-value" id="mist-reserve-val">94.2%</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">STATION TIME:</span>
+          <span class="meta-value font-mono" id="station-time">17:48:15 UTC</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Main Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- LEFT PANEL: Telemetry & Bio-Domes -->
+      <section class="panel left-panel">
+        <div class="panel-header">
+          <h2>CHAMBER TELEMETRY</h2>
+          <span class="panel-tag font-mono">SENSORS.V1</span>
+        </div>
+        
+        <!-- Bio-Dome Selector -->
+        <div class="section-container">
+          <h3 class="section-title">ACTIVE BIO-DOMES</h3>
+          <div class="dome-selector-list" id="dome-list">
+            <!-- Dynamic selection buttons -->
+            <button class="dome-btn active" data-dome="alpha">
+              <span class="dome-num">01</span>
+              <div class="dome-info">
+                <span class="dome-name">Dome Alpha</span>
+                <span class="dome-crop">Butterhead Lettuce</span>
+              </div>
+              <span class="dome-status-dot online"></span>
+            </button>
+            <button class="dome-btn" data-dome="beta">
+              <span class="dome-num">02</span>
+              <div class="dome-info">
+                <span class="dome-name">Dome Beta</span>
+                <span class="dome-crop">Solanum Tuberosum</span>
+              </div>
+              <span class="dome-status-dot online"></span>
+            </button>
+            <button class="dome-btn" data-dome="gamma">
+              <span class="dome-num">03</span>
+              <div class="dome-info">
+                <span class="dome-name">Dome Gamma</span>
+                <span class="dome-crop">Cosmic Sweet Basil</span>
+              </div>
+              <span class="dome-status-dot warning"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Telemetry Gauges -->
+        <div class="section-container telemetry-container">
+          <h3 class="section-title">CHAMBER VITALS</h3>
+          
+          <!-- Root Hydration -->
+          <div class="telemetry-card" id="card-hydration">
+            <div class="card-meta">
+              <span class="card-label">ROOT HYDRATION</span>
+              <span class="card-value font-mono" id="val-hydration">87%</span>
+            </div>
+            <div class="bar-gauge">
+              <div class="bar-fill" id="fill-hydration" style="width: 87%;"></div>
+              <div class="bar-target-marker" style="left: 85%;"></div>
+            </div>
+            <div class="card-limits">
+              <span>MIN: 60%</span>
+              <span class="target-label">TARGET: 85-95%</span>
+              <span>MAX: 100%</span>
+            </div>
+          </div>
+
+          <!-- Humidity -->
+          <div class="telemetry-card" id="card-humidity">
+            <div class="card-meta">
+              <span class="card-label">CHAMBER HUMIDITY</span>
+              <span class="card-value font-mono" id="val-humidity">98.4%</span>
+            </div>
+            <div class="bar-gauge">
+              <div class="bar-fill fill-cyan" id="fill-humidity" style="width: 98.4%;"></div>
+              <div class="bar-target-marker" style="left: 95%;"></div>
+            </div>
+            <div class="card-limits">
+              <span>MIN: 90%</span>
+              <span class="target-label">TARGET: 95-99%</span>
+              <span>MAX: 100%</span>
+            </div>
+          </div>
+
+          <!-- Temperature -->
+          <div class="telemetry-card" id="card-temp">
+            <div class="card-meta">
+              <span class="card-label">CHAMBER TEMP</span>
+              <span class="card-value font-mono" id="val-temp">20.5°C</span>
+            </div>
+            <div class="bar-gauge">
+              <div class="bar-fill fill-green" id="fill-temp" style="width: 68%;"></div>
+              <div class="bar-target-marker" style="left: 66.6%;"></div>
+            </div>
+            <div class="card-limits">
+              <span>MIN: 15°C</span>
+              <span class="target-label">TARGET: 18-22°C</span>
+              <span>MAX: 30°C</span>
+            </div>
+          </div>
+
+          <!-- pH Level -->
+          <div class="telemetry-card" id="card-ph">
+            <div class="card-meta">
+              <span class="card-label">NUTRIENT pH</span>
+              <span class="card-value font-mono" id="val-ph">5.82</span>
+            </div>
+            <div class="bar-gauge">
+              <div class="bar-fill fill-purple" id="fill-ph" style="width: 58.2%;"></div>
+              <div class="bar-target-marker" style="left: 58%;"></div>
+            </div>
+            <div class="card-limits">
+              <span>MIN: 5.0</span>
+              <span class="target-label">TARGET: 5.5-6.2</span>
+              <span>MAX: 7.0</span>
+            </div>
+          </div>
+
+          <!-- Nutrient EC -->
+          <div class="telemetry-card" id="card-ec">
+            <div class="card-meta">
+              <span class="card-label">NUTRIENT EC (DENSITY)</span>
+              <span class="card-value font-mono" id="val-ec">1.8 mS/cm</span>
+            </div>
+            <div class="bar-gauge">
+              <div class="bar-fill fill-orange" id="fill-ec" style="width: 60%;"></div>
+              <div class="bar-target-marker" style="left: 60%;"></div>
+            </div>
+            <div class="card-limits">
+              <span>MIN: 1.0</span>
+              <span class="target-label">TARGET: 1.5-2.2</span>
+              <span>MAX: 3.0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER PANEL: Computer Vision Visualizer & Controls -->
+      <section class="panel center-panel">
+        <div class="panel-header">
+          <h2>ZERO-G SUSPENSION CHAMBER</h2>
+          <span class="panel-tag font-mono highlight-teal">CV.FEED_ACTIVE</span>
+        </div>
+
+        <!-- Live Chamber Feed Container -->
+        <div class="chamber-feed-container">
+          <div class="feed-overlay-data">
+            <div class="cv-badge">YOLOv8x-Aero</div>
+            <div class="cam-badge"><span class="rec-dot"></span>CAM_01_ROOT</div>
+            <div class="resolution-badge">1920x1080 @ 60FPS</div>
+          </div>
+          
+          <!-- Interactive canvas drawing roots and CV overlays -->
+          <canvas id="chamber-canvas" width="640" height="420"></canvas>
+          
+          <div class="feed-grid-lines"></div>
+          
+          <!-- Tech HUD corners -->
+          <div class="hud-corner top-left"></div>
+          <div class="hud-corner top-right"></div>
+          <div class="hud-corner bottom-left"></div>
+          <div class="hud-corner bottom-right"></div>
+
+          <!-- Automated Mist Spray FX Container -->
+          <div class="mist-overlay" id="mist-overlay-element"></div>
+        </div>
+
+        <!-- Dashboard Control Hub -->
+        <div class="control-hub">
+          <h3 class="section-title">INTELLIGENT CONTROLS</h3>
+          <div class="controls-grid">
+            
+            <div class="control-card">
+              <div class="control-header">
+                <span class="control-name">AUTO CV MISTING</span>
+                <span class="control-status" id="status-auto-misting">ACTIVE</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-auto-misting" checked>
+                <span class="slider"></span>
+              </label>
+              <p class="control-desc">Triggers nutrient mist automatically when YOLO detects dehydration anomalies.</p>
+            </div>
+
+            <div class="control-card manual-trigger-card">
+              <span class="control-name">MANUAL NUTRIENT BURST</span>
+              <button class="btn btn-primary" id="btn-nutrient-burst">
+                <span class="btn-icon">⚡</span>
+                <span class="btn-text">SPRAY NUTRIENTS</span>
+              </button>
+              <p class="control-desc">Delivers a high-pressure 3.5s micro-mist directly to the suspended root system.</p>
+            </div>
+
+            <div class="control-card">
+              <div class="control-header">
+                <span class="control-name">UV-C STERILIZER</span>
+                <span class="control-status" id="status-uv">OFF</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-uv">
+                <span class="slider"></span>
+              </label>
+              <p class="control-desc">Sterilizes chamber air and nutrients. Eradicates mold spores and biological build-up.</p>
+            </div>
+
+            <div class="control-card">
+              <span class="control-name">FAN CIRCULATION: <span id="fan-speed-val">50%</span></span>
+              <div class="slider-container">
+                <input type="range" id="slider-fan" min="0" max="100" value="50" class="range-slider">
+              </div>
+              <p class="control-desc">Controls root aerodynamic suspension stability and gas exchange speed.</p>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: CV Logs & Analytics -->
+      <section class="panel right-panel">
+        <div class="panel-header">
+          <h2>COMPUTER VISION ANOMALIES & DIAGNOSTICS</h2>
+          <span class="panel-tag font-mono">CV.LOGS</span>
+        </div>
+
+        <!-- Detection Status Panel -->
+        <div class="section-container cv-diagnostics-panel">
+          <h3 class="section-title">REAL-TIME CV OBJECT CLASSIFICATION</h3>
+          <div class="cv-class-grid">
+            <div class="cv-class-item healthy" id="class-healthy">
+              <span class="class-color"></span>
+              <span class="class-name">Healthy Root Apex</span>
+              <span class="class-count font-mono" id="count-healthy">12</span>
+            </div>
+            <div class="cv-class-item alert" id="class-droplet">
+              <span class="class-color"></span>
+              <span class="class-name">Nutrient Droplets</span>
+              <span class="class-count font-mono" id="count-droplets">42</span>
+            </div>
+            <div class="cv-class-item warning" id="class-dehydration">
+              <span class="class-color"></span>
+              <span class="class-name">Dehydrated Zones</span>
+              <span class="class-count font-mono" id="count-dehydration">0</span>
+            </div>
+            <div class="cv-class-item danger" id="class-rot">
+              <span class="class-color"></span>
+              <span class="class-name">Root Rot (Anomaly)</span>
+              <span class="class-count font-mono" id="count-rot">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Anomaly Logs -->
+        <div class="section-container logs-container">
+          <h3 class="section-title">DIAGNOSTIC EVENTS</h3>
+          <div class="log-terminal" id="log-console">
+            <!-- Logs populated dynamically -->
+            <div class="log-entry system"><span class="log-time">[17:48:00]</span> YOLOv8x-Aero Model Engine initialized.</div>
+            <div class="log-entry system"><span class="log-time">[17:48:01]</span> Telemetry bridge connected via CAN bus.</div>
+            <div class="log-entry success"><span class="log-time">[17:48:05]</span> Crop type identified: Butterhead Lettuce in Dome Alpha.</div>
+          </div>
+        </div>
+
+        <!-- Root Suspension Stability Chart -->
+        <div class="section-container chart-container">
+          <h3 class="section-title">ROOT SUSPENSION DRIFT (X/Y DRIFT)</h3>
+          <div class="chart-wrapper">
+            <!-- Custom Canvas-based chart for root drift telemetry -->
+            <canvas id="drift-chart" width="280" height="130"></canvas>
+            <div class="chart-status-overlay">
+              <span class="label">ZERO-G DRIFT STATUS:</span>
+              <span class="val highlight-teal" id="drift-status">STABLE (&lt;1.5cm)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagnostic Checklist -->
+        <div class="section-container checklist-container">
+          <h3 class="section-title">INTEGRITY CHECKLIST</h3>
+          <ul class="integrity-list">
+            <li>
+              <span class="chk-icon checked">✓</span>
+              <span class="chk-label">Aerodynamic Suspension Stabilized</span>
+            </li>
+            <li>
+              <span class="chk-icon checked">✓</span>
+              <span class="chk-label">CAN Bus Sensors Sync Status: 100%</span>
+            </li>
+            <li>
+              <span class="chk-icon checked" id="chk-misting">✓</span>
+              <span class="chk-label" id="chk-misting-text">Auto-Misting Feed Active</span>
+            </li>
+            <li>
+              <span class="chk-icon" id="chk-uv">○</span>
+              <span class="chk-label" id="chk-uv-text">UV-C Sanitization Active</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Modal for Detailed Alert Configs / Emergency Override -->
+    <footer class="app-footer">
+      <span>AeroGrow Aeroponics Suite v4.2.1-SpaceOS</span>
+      <span>|</span>
+      <span>Station Node: DE-089</span>
+      <span>|</span>
+      <button class="btn btn-emergency" id="btn-emergency-mist">EMERGENCY BURST</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
